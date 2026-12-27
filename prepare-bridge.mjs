@@ -20,10 +20,24 @@ async function prepare() {
   if (!state || !isAbsolute(state) || !(await stat(state)).isDirectory()) throw Error()
   const name = '@local/dsh-localbrain'
   const manifest = {
-    name, version: '1.2.0', private: true, type: 'module', license: 'MIT',
+    name, version: '1.3.0', private: true, type: 'module', license: 'MIT',
     engines: { dsh: '>=0.4.0-rc.1 <1.0.0' },
-    exports: { '.': './bridge.mjs', './package.json': './package.json' },
-    dsh: { bundle: { patch: './cordis.patch.yml' } },
+    exports: { '.': './bridge.mjs', './client': './client.js', './package.json': './package.json' },
+    dsh: {
+      bundle: { patch: './cordis.patch.yml' },
+      client: {
+        platform: 'web',
+        immediately: true,
+        inject: [
+          '@deepseek-ai/dsh-api-session-controller',
+          '@deepseek-ai/dsh-client-locale',
+          '@deepseek-ai/dsh-client-commands',
+          '@deepseek-ai/dsh-api-remotes',
+          '@deepseek-ai/dsh-client-ui-responsive',
+          '@deepseek-ai/dsh-client-ui-model-selection',
+        ],
+      },
+    },
   }
   const host = { id: 'dsh-localbrain', name, config: {
     vault, python: process.env.DSH_BRAIN_PYTHON || 'py',
@@ -32,10 +46,13 @@ async function prepare() {
   } }
   const routes = await readFile(join(root, 'routes.patch.yml'), 'utf8')
   const code = await readFile(join(root, 'bridge.mjs'))
+  const picker = (await readFile(join(root, 'model-picker.client.js'), 'utf8'))
+    .replaceAll('__PACKAGE_NAME__', name)
   const dest = join(home, 'dsh-localbrain')
   await mkdir(dest, { mode: 0o700 })
   const put = (file, value) => writeFile(join(dest, file), value, { flag: 'wx', mode: 0o600 })
   await put('bridge.mjs', code)
+  await put('client.js', picker)
   await put('cordis.patch.yml', routes.trimEnd() + '\n- insert:\n  - ' + JSON.stringify(host) + '\n')
   await put('package.json', JSON.stringify(manifest, null, 2) + '\n')
   console.log('Local bridge prepared. It contains local settings; do not share this generated folder.')
