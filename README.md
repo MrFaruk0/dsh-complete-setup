@@ -25,16 +25,25 @@ That is the whole request. Your agent needs a Windows terminal and permission to
 
 | Component | What you get |
 | --- | --- |
-| DeepSeek Harness | A separate web profile with four presets and the built-in DeepSeek provider. No Desktop replacement. |
+| DeepSeek Harness | A separate web profile with DSH's shipped presets and the built-in DeepSeek provider. No Desktop replacement. |
 | ChatGPT / Codex | The built-in PI provider configured for `openai-codex`, plus the Codex CLI. |
 | Google AI / Gemini | [Antigravity provider 2.3.0](https://github.com/muou000/dsh-antigravity) from npm, a dedicated Gemini preset and the Google Antigravity CLI. |
 | Obsidian + [AvenoxBeyin](https://github.com/avenoxai/avenoxbeyin/tree/v3.28.0) | A fresh Markdown vault, its local memory engine and a separate state directory. Obsidian opens the vault for editing; it does not have to stay running for recall. |
-| Shared Host bridge | One plugin adds relevant context to root sessions, keeps shipped presets intact, and routes fresh subagents to the lean Gemini preset at runtime. Delegated sessions do not get the same automatic injection. |
+| Shared Host bridge | One bundle adds relevant context to root sessions, keeps shipped presets intact, routes fresh subagents to the lean Gemini preset at runtime, and provides the custom model picker. Delegated sessions don't get the same automatic injection. |
 | [dsh-usage](https://github.com/MrFaruk0/dsh-usage) | Required bundle with composer **Usage**, **Settings → Usage & limits** and `/kotalar`. Reads Codex and Antigravity CLI quotas, not DeepSeek billing. |
 
 ## DSH compatibility
 
-The generated bridge accepts DSH `>=0.4.0-rc.1 <1.0.0`. It no longer copies the shipped Standard, PTC, and Cordis preset lists, and the Codex route uses the installed pi-ai model catalog. Future DSH preset changes and model additions therefore reach the profile without an old snapshot overriding them, and a DSH update no longer hides the provider behind a bundle version gate. An explicit `agentPreset` on a subagent tool is always respected. A future DSH release that breaks the bridge's runtime hook or plugin APIs may still require a reviewed update; DSH 1.0 is outside the declared range.
+The generated bridge accepts DSH `>=0.4.0-rc.1 <1.0.0`. It no longer copies the shipped Standard, PTC, and Cordis preset lists, and the Codex route uses the installed pi-ai model catalog. Future DSH preset changes and model additions therefore reach the profile without an old snapshot overriding them, and a DSH update no longer hides the provider behind a bundle version gate. An explicit `agentPreset` on a subagent tool is always respected. The picker shadows the `conversation.input.model` client slot, so a DSH release that renames that slot, its model-directory service, or the Agent Teams projection may need a matching picker update. Other DSH preset and model additions remain independent. A future DSH release that breaks the bridge's runtime hook or plugin APIs may also require a reviewed update; DSH 1.0 is outside the declared range.
+
+## Model picker
+
+The included client bundle personalizes the composer's model seat without replacing DSH's `/model` command or model-selection service:
+
+- Provider groups are ordered DeepSeek Account, DeepSeek API, ChatGPT Plus / Codex, then Antigravity; GPT models therefore appear above Gemini models.
+- GPT rows sort by descending version number. With the current catalog the order starts `GPT-6.3 Astra`, `GPT-6.2 Astra`, `GPT-6.2 Sol`, `GPT-6.1 Sol`, `GPT-6.1 Terra`, then the `GPT-6` and `GPT-5.6` rows; equal versions keep catalog order.
+- Choosing a model with reasoning support keeps the menu open and shows its effort bar at the bottom. Each level is a contribution-graph cluster of five green tiles: more tiles light up and the green gets brighter as effort rises. Clicking a level saves it; there is no separate effort drill-down menu.
+- The menu keeps the Agent teamwork On/Off switch and its confirmation before disabling a session that already sent a model request. Search, keyboard navigation, loading/error states, and the current model check mark remain available.
 
 ## Requirements
 

@@ -951,6 +951,7 @@ window.__ModuleLoader__.load({
           },
         }, FarukModelPicker))
       },
+      __test: { providerPriority, gptVersion, sortedModels, orderedGroups, modelMatches },
     }
   },
 })

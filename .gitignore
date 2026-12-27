@@ -2,6 +2,8 @@
 !/.gitignore
 !/README.md
 !/model-picker.client.js
+!/tests/
+!/tests/model-picker.test.mjs
 !/prepare-usage.mjs
 !/demo-vault/
 /demo-vault/*
