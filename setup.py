@@ -77,7 +77,7 @@ def install(root):
     print('4/5  Installing DSH and the Antigravity provider', flush=True)
     (root / 'package.json').write_text('{"private":true}', encoding='utf8')
     run(node, npm, 'install', '--save-exact', '--ignore-scripts', '--no-fund', '--no-audit',
-        '@deepseek-ai/dsh@0.3.0-rc.4', '@muou000/dsh-antigravity@2.3.0', 'pnpm@11.8.0')
+        '@deepseek-ai/dsh@0.4.0-rc.1', '@muou000/dsh-antigravity@2.3.0', 'pnpm@11.8.0')
     env['PATH'] = str(root / 'node_modules/.bin') + os.pathsep + env['PATH']
     lock = json.loads((root / 'package-lock.json').read_bytes())
     ag = 'node_modules/@muou000/dsh-antigravity'

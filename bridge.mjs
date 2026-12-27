@@ -94,6 +94,7 @@ export function apply(ctx, rawConfig = {}) {
     hookScript: '',
     injectContext: true,
     receiptReminder: true,
+    routeSubagents: true,
     timeoutMs: 9000,
     debug: false,
     debugLog: '',
@@ -116,6 +117,20 @@ export function apply(ctx, rawConfig = {}) {
   }
   const warn = (message, ...args) => {
     ;(ctx.logger?.warn ?? console.warn).call(ctx.logger ?? console, `[localbrain] ${message}`, ...args)
+  }
+
+  // Keep shipped preset compositions intact across DSH releases. The default
+  // spawn tool inherits its parent (often a full root preset such as Standard);
+  // send fresh children to the lean Gemini preset so Antigravity does not
+  // reject the parent's large system prompt. An explicit agentPreset wins.
+  if (config.routeSubagents !== false) {
+    ctx.on('internal/config', (fiber, next) => {
+      const candidate = next()
+      if (!candidate || typeof candidate !== 'object' || candidate.provider !== 'spawn' ||
+          candidate.toolName !== 'subagent' || candidate.agentPreset !== undefined) return candidate
+      log('routing subagent tool %s to Gemini preset', fiber?.entry?.options?.id ?? 'unknown')
+      return { ...candidate, agentPreset: 'gemini' }
+    })
   }
 
   if (!vault || !existsSync(vault) || !hookScript || !existsSync(hookScript) || !state) {

@@ -1,6 +1,6 @@
 # DSH Complete Setup
 
-[![Windows](https://img.shields.io/badge/Windows-11-2563eb)](#requirements) [![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.4-334155)](https://github.com/deepseek-ai/deepseek-harness) [![Memory](https://img.shields.io/badge/memory-AvenoxBeyin-8250df)](https://github.com/avenoxai/avenoxbeyin) [![Usage](https://img.shields.io/badge/dsh--usage-included-16876c)](https://github.com/MrFaruk0/dsh-usage)
+[![Windows](https://img.shields.io/badge/Windows-11-2563eb)](#requirements) [![DSH](https://img.shields.io/badge/DSH-0.4.0--rc.1-334155)](https://github.com/deepseek-ai/deepseek-harness) [![Memory](https://img.shields.io/badge/memory-AvenoxBeyin-8250df)](https://github.com/avenoxai/avenoxbeyin) [![Usage](https://img.shields.io/badge/dsh--usage-included-16876c)](https://github.com/MrFaruk0/dsh-usage)
 
 **Three providers. One local notebook. Your usage limits next to the conversation.**
 
@@ -29,8 +29,12 @@ That is the whole request. Your agent needs a Windows terminal and permission to
 | ChatGPT / Codex | The built-in PI provider configured for `openai-codex`, plus the Codex CLI. |
 | Google AI / Gemini | [Antigravity provider 2.3.0](https://github.com/muou000/dsh-antigravity) from npm, a dedicated Gemini preset and the Google Antigravity CLI. |
 | Obsidian + [AvenoxBeyin](https://github.com/avenoxai/avenoxbeyin/tree/v3.28.0) | A fresh Markdown vault, its local memory engine and a separate state directory. Obsidian opens the vault for editing; it does not have to stay running for recall. |
-| Shared Host bridge | One plugin adds relevant context to root sessions across providers. Delegated sessions do not get the same automatic injection. |
+| Shared Host bridge | One plugin adds relevant context to root sessions, keeps shipped presets intact, and routes fresh subagents to the lean Gemini preset at runtime. Delegated sessions do not get the same automatic injection. |
 | [dsh-usage](https://github.com/MrFaruk0/dsh-usage) | Required bundle with composer **Usage**, **Settings → Usage & limits** and `/kotalar`. Reads Codex and Antigravity CLI quotas, not DeepSeek billing. |
+
+## DSH compatibility
+
+The generated bridge accepts DSH `>=0.4.0-rc.1 <1.0.0`. It no longer copies the shipped Standard, PTC, and Cordis preset lists, and the Codex route uses the installed pi-ai model catalog. Future DSH preset changes and model additions therefore reach the profile without an old snapshot overriding them, and a DSH update no longer hides the provider behind a bundle version gate. An explicit `agentPreset` on a subagent tool is always respected. A future DSH release that breaks the bridge's runtime hook or plugin APIs may still require a reviewed update; DSH 1.0 is outside the declared range.
 
 ## Requirements
 

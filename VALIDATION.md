@@ -1,4 +1,4 @@
-# Isolated validation: DSH 0.3.0-rc.4
+# Isolated validation: DSH 0.4.0-rc.1
 
 Use a new external staging directory and a separate, empty profile. Never copy an existing profile, provider credentials or personal notes. Keep all generated files out of source control.
 
@@ -13,7 +13,8 @@ In the generated `dsh-usage` directory run `npm ci --ignore-scripts` and `node -
 - The original Usage suite passed 26 tests. These checks do not authenticate a user or render the panel.
 - [AvenoxBeyin v3.28.0 by avenoxai](https://github.com/avenoxai/avenoxbeyin/tree/v3.28.0) is an external dependency under its [MIT license](https://github.com/avenoxai/avenoxbeyin/blob/v3.28.0/LICENSE). Retain the upstream copyright and license with copies. Five upstream DSH tests passed in a disposable environment. The staged hook changes only three client lists.
 - A synthetic note was indexed in an isolated upstream installation. The original Host middleware invoked the staged Python hook. Three synthetic root events with DSH text blocks received the same marker and source reference. A delegated event did not. This tests the Host boundary, not three remote providers.
-- DSH composed the Antigravity, Usage and local bridge patches together in an empty web profile. Configuration composition is not a running plugin or a successful model call.
+- The bridge declares DSH `>=0.4.0-rc.1 <1.0.0`, leaves the shipped Standard, PTC and Cordis presets untouched, reads Codex models from the installed pi-ai catalog, and routes default spawn subagents to the lean Gemini preset through the Loader runtime hook.
+- A fresh isolated install and web boot on DSH 0.4.0-rc.1 composed the Antigravity, Usage and local bridge bundles. Runtime discovery reported the `openai-codex` provider with 11 models and the `antigravity` provider with 8 models. Standard, Chat, Gemini, PTC, Minimal and Cordis presets all loaded without a diagnostic. The bridge redirected the three stock spawn-subagent rows to the lean Gemini preset. No provider prompt was sent and no quota was spent.
 
 ## Remaining acceptance checks
 

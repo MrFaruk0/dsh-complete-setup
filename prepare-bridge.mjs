@@ -20,8 +20,8 @@ async function prepare() {
   if (!state || !isAbsolute(state) || !(await stat(state)).isDirectory()) throw Error()
   const name = '@local/dsh-localbrain'
   const manifest = {
-    name, version: '1.1.0', private: true, type: 'module', license: 'MIT',
-    engines: { dsh: '^0.3.0-rc.4' },
+    name, version: '1.2.0', private: true, type: 'module', license: 'MIT',
+    engines: { dsh: '>=0.4.0-rc.1 <1.0.0' },
     exports: { '.': './bridge.mjs', './package.json': './package.json' },
     dsh: { bundle: { patch: './cordis.patch.yml' } },
   }
