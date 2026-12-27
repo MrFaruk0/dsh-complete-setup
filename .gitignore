@@ -1,6 +1,7 @@
 /*
 !/.gitignore
 !/README.md
+!/model-picker.client.js
 !/prepare-usage.mjs
 !/demo-vault/
 /demo-vault/*
